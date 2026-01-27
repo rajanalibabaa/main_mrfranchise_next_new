@@ -1,0 +1,189 @@
+import { useState, useEffect } from "react";
+import {
+  TextField,
+  Paper,
+  Box,
+  CircularProgress,
+  InputAdornment,
+  IconButton,
+} from "@mui/material";
+// import { useLocation, useParams } from "react-router-dom";
+import { usePathname, useParams, useRouter } from "next/navigation";
+
+import { useDispatch } from "react-redux";
+import SearchIcon from "@mui/icons-material/Search";
+import { GetApiCall } from "@/Api/DefaultApi";
+import { api } from "@/Api/api";
+import SuggestionList from "./SuggestionList";
+import { fetchFilteredBrands } from "../../Redux/Slices/FilterBrandSlice";
+
+const Search = ({ handleClose }) => {
+  const [query, setQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
+  const [loading, setLoading] = useState(false);
+  const  pathname  = usePathname();
+  const params = useParams();
+
+  const brandId = params?.brandId;
+  const isIdExist = Boolean(brandId);
+
+  const isBrandViewPage =
+    pathname.startsWith("/brandViewPage") ||
+    pathname.startsWith("/brands") ||
+    pathname === "/brands" ;
+
+  const [suggestions, setSuggestions] = useState({
+    brands: [],
+    companies: [],
+    industries: [],
+    tags: [],
+    categories: [],
+  });
+
+  const dispatch = useDispatch();
+  // 🔹 Debounce input
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedQuery(query.trim());
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [query]);
+
+  // 🔹 API call
+  useEffect(() => {
+    if (!debouncedQuery) {
+      setSuggestions({
+        brands: [],
+        companies: [],
+        industries: [],
+        tags: [],
+        categories: [],
+      });
+      return;
+    }
+
+    const fetchSuggestions = async () => {
+      setLoading(true);
+      try {
+        const url = `${api.user.get.search}?searchTerm=${encodeURIComponent(
+          debouncedQuery
+        )}`;
+        const response = await GetApiCall(url);
+        const data = response?.data?.data || {};
+
+        setSuggestions({
+          brands: data?.brandNamesMatches || [],
+          companies: data?.companyNamesMatches || [],
+          industries: data?.industryMatches || [],
+          tags: data?.tagsMatches || [],
+          categories: data?.categoriesMatches || [],
+        });
+      } catch (error) {
+        console.error("Search error:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchSuggestions();
+  }, [debouncedQuery]);
+
+  const hasResults = Object.values(suggestions).some((arr) => arr.length > 0);
+
+  const handleOnSearch = (searchValue = null) => {
+    let value;
+
+    if (typeof searchValue === "string") {
+      value = searchValue;
+    } else {
+      value = query;
+    }
+    try {
+      const queryParams = new URLSearchParams();
+
+      if (!isBrandViewPage || isIdExist) {
+        queryParams.append("searchTerm", value);
+
+       // Next.js way to open in new tab
+        if (typeof window !== "undefined") {
+            window.open(`/AllCategoryPage/allbrandlisting?${queryParams.toString()}`, "_blank", "noopener,noreferrer");
+
+        }
+      }
+
+
+      dispatch(
+        fetchFilteredBrands({
+          searchTerm: value,
+          page: 1,
+          limit: 20,
+        })
+      );
+ if (handleClose) {
+        handleClose(false);
+      }    } catch (error) {
+      console.error("Search dispatch error:", error);
+    }
+  };
+
+  const handleSelectedSuggestionData = (selectedData) => {
+    let searchValue;
+    if (selectedData.brandName || selectedData.companyName) {
+      searchValue = selectedData.id;
+    } else {
+      searchValue =
+        selectedData.tag || selectedData.industry || selectedData.category;
+    }
+
+    handleOnSearch(searchValue);
+  };
+
+  return (
+    <Box sx={{ position: "relative", width: 400 }}>
+      <TextField
+        fullWidth
+        size="small"
+        placeholder="Search brands, companies, industries..."
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        InputProps={{
+          endAdornment: (
+            <InputAdornment position="end">
+              <IconButton onClick={handleOnSearch} edge="end">
+                <SearchIcon />
+              </IconButton>
+            </InputAdornment>
+          ),
+        }}
+      />
+
+      {(loading || hasResults) && (
+        <Paper
+          elevation={3}
+          sx={{
+            position: "absolute",
+            width: "100%",
+            mt: 1,
+            maxHeight: 350,
+            overflowY: "auto",
+            zIndex: 10,
+          }}
+        >
+          {loading ? (
+            <Box sx={{ p: 2, textAlign: "center" }}>
+              <CircularProgress size={20} />
+            </Box>
+          ) : (
+            <SuggestionList
+              suggestions={suggestions}
+              handleSelectedSuggestionData={handleSelectedSuggestionData}
+            />
+          )}
+        </Paper>
+      )}
+    </Box>
+  );
+};
+
+export default Search;
