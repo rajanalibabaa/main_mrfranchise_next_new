@@ -70,6 +70,7 @@ const HomeSection8 = () => {
    //     return category.includes("Dessert & Bakery");
    //   });
    // }, [filteredData]);
+   
  
    const dimensions = useMemo(() => {
      if (isMobile) return CARD_DIMENSIONS.mobile;

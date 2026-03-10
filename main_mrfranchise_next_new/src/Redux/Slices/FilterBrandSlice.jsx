@@ -3,7 +3,7 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import axios from 'axios';
 import { getUserId } from '@/Utils/autherId';
 
-const API_BASE_URL = 'http:/localhost:5000/api/v1/';
+const API_BASE_URL = 'http://localhost:5000/api/v1/';
 
 const id = getUserId();
 export const fetchFilteredBrands = createAsyncThunk(
@@ -11,12 +11,12 @@ export const fetchFilteredBrands = createAsyncThunk(
   async (filters, { signal, rejectWithValue }) => {
     try {
       const params = new URLSearchParams();
-
+ const currentUserId = getUserId();
       // Pagination (always safe)
       params.append("page", filters.page ?? 1);
       params.append("limit", filters.limit ?? 20);
 
-      if (userId) params.append("id", userId);
+      if (currentUserId) params.append("id", currentUserId);
 
       // Optional filters (ONLY when present)
       if (filters.maincat) params.append("maincat", filters.maincat);

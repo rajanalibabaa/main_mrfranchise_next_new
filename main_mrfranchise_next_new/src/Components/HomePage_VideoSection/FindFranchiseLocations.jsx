@@ -130,7 +130,9 @@ const FindFranchiseLocations = () => {
     }
   };
 
-
+// Inside FindFranchiseLocations.js
+console.log("Brands Error:", brandsError);
+console.log("Filters:", filters);
 
   // Scroll handlers
   const handleScroll = useCallback(() => {

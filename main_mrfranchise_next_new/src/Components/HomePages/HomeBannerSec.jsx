@@ -326,9 +326,9 @@ const pageConfig = {
     { component: "HomeSection3", background: "#fff" },
     { component: "HomeSection4", background: "#fff" },
     { component: "HomeSection5", background: "#fff" },
-    { component: "HomeSection7", background: "#fff" },
+    // { component: "HomeSection7", background: "#fff" },
     { component: "HomeSection6", background: "#fff" },
-    { component: "HomeSection8", background: "#fff" },
+    // { component: "HomeSection8", background: "#fff" },
     { component: "FindFranchiseLocations", background: "#fff" },
     {
       component: "ToTrendingBrands",

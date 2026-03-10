@@ -6,8 +6,45 @@ import { API_BASE_URL } from "@/Api/api";
 import { getUserId } from "@/Utils/autherId";
 
 const userId = getUserId();
+
+// Top Food Franchises
 export const homeSection1 = createAsyncThunk(
   "homeSection1/fetchAll",
+  async ({ page = 1 }, { rejectWithValue }) => {
+    try {
+      const response = await axios.get(
+        `${API_BASE_URL}/overAllPlatformOnlyMainCategory?main=Food %26 Beverages`,
+        {
+          params: { page, id: userId },
+        }
+      );
+
+      if (!response.data.data || !response.data.data.brands) {
+        console.error("Unexpected API response structure:", response.data);
+        throw new Error("Invalid API response structure");
+      }
+
+      return {
+        brands: response.data.data.brands,
+        pagination: response.data.data.pagination || {
+          currentPage: page,
+          totalPages: 1,
+          totalItems: 0,
+          hasNextPage: false,
+          hasPreviousPage: false,
+        },
+      };
+    } catch (error) {
+      console.error("API Error:", error.response?.data || error.message);
+      return rejectWithValue(
+        error.response?.data || { message: error.message }
+      );
+    }
+  }
+);
+// Top Retail Franchises
+export const homeSection2 = createAsyncThunk(
+  "homeSection2/fetchAll",
   async ({ page = 1 }, { rejectWithValue }) => {
     try {
       const response = await axios.get(
@@ -40,48 +77,13 @@ export const homeSection1 = createAsyncThunk(
     }
   }
 );
-// Top Beauty And Health Franchises
-export const homeSection2 = createAsyncThunk(
-  "homeSection2/fetchAll",
-  async ({ page = 1 }, { rejectWithValue }) => {
-    try {
-      const response = await axios.get(
-        `${API_BASE_URL}/overAllPlatformOnlyMainCategory?main=Beauty %26 Health`,
-        {
-          params: { page, id: userId },
-        }
-      );
-
-      if (!response.data.data || !response.data.data.brands) {
-        console.error("Unexpected API response structure:", response.data);
-        throw new Error("Invalid API response structure");
-      }
-
-      return {
-        brands: response.data.data.brands,
-        pagination: response.data.data.pagination || {
-          currentPage: page,
-          totalPages: 1,
-          totalItems: 0,
-          hasNextPage: false,
-          hasPreviousPage: false,
-        },
-      };
-    } catch (error) {
-      console.error("API Error:", error.response?.data || error.message);
-      return rejectWithValue(
-        error.response?.data || { message: error.message }
-      );
-    }
-  }
-);
-// Top Business And Services Franchises
+// Top Education Franchises
 export const homeSection3 = createAsyncThunk(
   "homeSection3/fetchAll",
   async ({ page = 1 }, { rejectWithValue }) => {
     try {
       const response = await axios.get(
-        `${API_BASE_URL}/overAllPlatformOnlyMainCategory?main=Business Services`,
+        `${API_BASE_URL}/overAllPlatformOnlyMainCategory?main=Education`,
         {
           params: { page, id: userId },
         }
@@ -116,7 +118,7 @@ export const homeSection4 = createAsyncThunk(
   async ({ page = 1 }, { rejectWithValue }) => {
     try {
       const response = await axios.get(
-        `${API_BASE_URL}/overAllPlatformOnlyMainCategory?main=Education %26 Training`,
+        `${API_BASE_URL}/overAllPlatformOnlyMainCategory?main=Automobile`,
         {
           params: { page, id: userId },
         }
@@ -145,13 +147,13 @@ export const homeSection4 = createAsyncThunk(
     }
   }
 );
-// Top Fashion And Lifestyle Franchises
+// Top service Franchises
 export const homeSection5 = createAsyncThunk(
   "homeSection5/fetchAll",
   async ({ page = 1 }, { rejectWithValue }) => {
     try {
       const response = await axios.get(
-        `${API_BASE_URL}/overAllPlatformOnlyMainCategory?main=Fashion %26 Lifestyle`,
+        `${API_BASE_URL}/overAllPlatformOnlyMainCategory?main=Service`,
         {
           params: { page, id: userId },
         }
@@ -179,13 +181,13 @@ export const homeSection5 = createAsyncThunk(
     }
   }
 );
-//Top Food And Beverage Franchises
+//Top other Franchises
 export const homeSection6 = createAsyncThunk(
   "homeSection6/fetchAll",
   async ({ page = 1 }, { rejectWithValue }) => {
     try {
       const response = await axios.get(
-        `${API_BASE_URL}/overAllPlatformOnlyMainCategory?main=Food %26 Beverages`,
+        `${API_BASE_URL}/overAllPlatformOnlyMainCategory?main=Others`,
         {
           params: { page, id: userId },
         }
