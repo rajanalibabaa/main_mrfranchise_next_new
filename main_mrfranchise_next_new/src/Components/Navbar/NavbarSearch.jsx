@@ -471,7 +471,7 @@ const NavbarSearch = ({ open, handleClose }) => {
             justifyContent="center"
             mb={3}
           >
-            {/* <FormControl sx={{ minWidth: { xs: "100%", md: 600 }, width: { xs: "100%", md: "auto" } }}>
+            <FormControl sx={{ minWidth: { xs: "100%", md: 600 }, width: { xs: "100%", md: "auto" } }}>
               <Autocomplete
                 options={filteredMainCategories}
                 value={selectedMainCategory}
@@ -501,7 +501,7 @@ const NavbarSearch = ({ open, handleClose }) => {
                 isOptionEqualToValue={(option, value) => option === value}
                 size="small"
               />
-            </FormControl> */}
+            </FormControl>
 
             <FormControl sx={{ minWidth: { xs: "100%", md: 600 }, width: { xs: "100%", md: "auto" } }}>
               <Autocomplete

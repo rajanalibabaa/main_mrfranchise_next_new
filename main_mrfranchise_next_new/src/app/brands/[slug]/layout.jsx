@@ -202,6 +202,12 @@ export async function generateMetadata({ params }) {
     description,
     keywords,
     
+    // Favicon
+    icons: {
+      icon: "/favicon.ico",
+      apple: "/apple-icon.png",
+    },
+    
     // Canonical URL
     alternates: {
       canonical: canonicalUrl,

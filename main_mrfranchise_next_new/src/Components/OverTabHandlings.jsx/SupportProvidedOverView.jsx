@@ -14,7 +14,7 @@ import { Business } from "@mui/icons-material";
 const SupportProvided = ({ trainingSupport, aidFinancing, isInternationalExpansion }) => {
   return (
     <Zoom in={true} timeout={700}>
-      <Card
+    <Card
         sx={{
           borderRadius: "16px",
           background:'#ffffffff',
@@ -27,8 +27,6 @@ const SupportProvided = ({ trainingSupport, aidFinancing, isInternationalExpansi
       >
         <CardContent>
           <Typography
-            variant="h6"
-            fontWeight={700}
             gutterBottom
             display="flex"
             alignItems="center"

@@ -5,7 +5,7 @@ import { Box, Typography, Divider, List, ListItem, ListItemText } from "@mui/mat
 const BrandDescription = ({ brandDescription, uniqueSellingPoints }) => {
   const isMobile = window.innerWidth <= 768; // Adjust based on your breakpoint
   return (
-    <Box
+   <Box
       sx={{
         mb: 2,
         p: 3,
@@ -14,13 +14,13 @@ const BrandDescription = ({ brandDescription, uniqueSellingPoints }) => {
         boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
       }}
     >
-      <Typography variant="h6" fontWeight={700} sx={{ mb: 2, color: "#000000ff",background:'#7cd13b',padding:'10px',borderRadius:'5px' }}>
+      <Typography   sx={{ mb: 2, color: "#000000ff",background:'#7cd13b',padding:'10px',borderRadius:'5px' }}>
         Brand Description
       </Typography>
       <Divider sx={{ mb: 2, borderColor: "rgba(0,0,0,0.1)" }} />
       
       {/* Scrollable description container */}
-      <Box
+    <Box
         sx={{
           maxHeight: "150px", // Reduced height to accommodate USP section
           overflowY: "auto",
@@ -63,18 +63,15 @@ const BrandDescription = ({ brandDescription, uniqueSellingPoints }) => {
       </Box>
       
       {/* Non-scrollable unique points section */}
-      {uniqueSellingPoints && uniqueSellingPoints.length > 0 && (
+    {uniqueSellingPoints && uniqueSellingPoints.length > 0 && (
         <>
           <Typography 
-            variant="h6" 
-            component="h2" 
+           
             sx={{ 
               mt: 2,
               mb: 1,
               p:1,
               color: "#000000ff",
-              fontSize: "1.25rem",
-              fontWeight: 600,
               background:'#7cd13b'
             }}
           >
@@ -95,7 +92,7 @@ const BrandDescription = ({ brandDescription, uniqueSellingPoints }) => {
           </List>
         </>
       )}
-    </Box>
+    </Box>  
   );
 };
 
